@@ -26,8 +26,7 @@ trap cleanup EXIT
 cleanup
 docker compose --file "${DIR}/compose.yml" up --detach >/dev/null 2>&1
 
-# TODO this should not use --fresh for release (non-SNAPSHOT) versions
-jbang --quiet --fresh io.cryostat:cryostat-agent:0.7.0-SNAPSHOT:shaded \
+jbang --quiet io.cryostat:cryostat-agent:0.8.0:shaded \
     -Dio.cryostat.agent.shaded.org.slf4j.simpleLogger.defaultLogLevel=off \
     -Dcryostat.agent.api.writes-enabled=true \
     -Dcryostat.agent.baseuri=http://localhost:8282 \
@@ -68,4 +67,4 @@ AWS_ACCESS_KEY_ID=access_key \
     STORAGE_METADATA_STORAGE_MODE=tagging \
     STORAGE_PRESIGNED_DOWNLOADS_ENABLED=false \
     STORAGE_PRESIGNED_TRANSFERS_ENABLED=false \
-    jbang "${DIR}/bin/cryostat-4.2.0-SNAPSHOT-runner.jar" >/dev/null 2>&1
+    jbang "${DIR}/bin/cryostat-4.3.0-runner.jar" >/dev/null 2>&1
